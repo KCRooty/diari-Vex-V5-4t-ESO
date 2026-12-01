@@ -668,3 +668,9 @@ strong { color: var(--ink); font-weight: 600; }
 .photos img.portrait { aspect-ratio: 9 / 16; }
 .photos figcaption { align-items: flex-start; }
 .photos figcaption .ico { margin-top: 2px; }
+.photos .tall-fig { max-width: 230px; }
+.photos img.tall { aspect-ratio: 3 / 4; }
+.photos:has(.tall-fig, .portrait-fig) { grid-template-columns: repeat(auto-fill, minmax(150px, 230px)); }
+@media (max-width: 680px) {
+  .photos:has(.tall-fig, .portrait-fig) { grid-template-columns: repeat(2, 1fr); }
+}
